@@ -152,7 +152,7 @@ jobs:
 
       - name: Tell the website
         # A release created with the workflow's own token doesn't raise a `release` event for other workflows
-        # (GitHub's loop guard), so notify-site.yml never sees it. Send the same dispatch from here instead;
+        # (GitHub's loop guard), so notify-site.yml never sees it. Make the same call from here instead;
         # notify-site.yml still covers releases published by hand.
         if: github.ref_type == 'tag'
         continue-on-error: true
@@ -166,8 +166,8 @@ jobs:
           curl -fsS -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $SITE_DISPATCH_TOKEN" \
-            https://api.github.com/repos/seatofthepants-net/payrollrti-site/dispatches \
-            -d '{"event_type":"payrollrti-release"}'
+            https://api.github.com/repos/seatofthepants-net/payrollrti-site/actions/workflows/update-data.yml/dispatches \
+            -d '{"ref":"main"}'
 
       - name: Clean up signing material
         if: always()
